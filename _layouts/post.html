@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<main>
+<article class="post">
+<div class="hero"><header class="hero__content"><div class="wrapper">
+{%- if page.show_date %}
+<div class="post__meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></div>
+{%- endif %}
+<h1>{{ page.title }}</h1>
+</div></header></div>
+<div class="wrapper post__entry">
+{{ content }}
+{% include gallery.html %}
+</div>
+<footer class="wrapper post__footer">
+{%- if page.updated %}
+<p class="post__last-updated">This article was updated on {{ page.updated | date: "%-d %B %Y" }}</p>
+{%- endif %}
+{%- if page.tags.size > 0 %}
+<ul class="post__tag">
+{%- for tag in page.tags %}
+<li><a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">{{ site.data.tags[tag] | default: tag }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+</footer>
+</article>
+{%- unless page.hidden %}
+{%- assign visible = site.posts | where_exp: "p", "p.hidden != true" | reverse %}
+{%- for p in visible %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{%- assign prev_i = i | minus: 1 %}{% assign next_i = i | plus: 1 %}
+{%- if prev_i >= 0 %}{% assign prev = visible[prev_i] %}{% endif %}
+{%- assign next = visible[next_i] %}
+{%- if prev or next %}
+<nav class="post__nav"><div class="post__nav-inner">
+{%- if prev %}
+<div class="post__nav-prev"><svg width="1.041em" height="0.416em" aria-hidden="true"><use xlink:href="{{ '/assets/svg/svg-map.svg#arrow-prev' | relative_url }}"/></svg> <a href="{{ prev.url | relative_url }}" class="post__nav-link" rel="prev"><span>Previous</span> {{ prev.title }}</a></div>
+{%- endif %}
+{%- if next %}
+<div class="post__nav-next"><a href="{{ next.url | relative_url }}" class="post__nav-link" rel="next"><span>Next</span> {{ next.title }} </a><svg width="1.041em" height="0.416em" aria-hidden="true"><use xlink:href="{{ '/assets/svg/svg-map.svg#arrow-next' | relative_url }}"/></svg></div>
+{%- endif %}
+</div></nav>
+{%- endif %}
+{%- endunless %}
+</main>

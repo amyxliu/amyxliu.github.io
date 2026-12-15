@@ -28,6 +28,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Straightens, shrinks and thumbnails photos in media/ (see scripts/prepare_images.py)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare photos
+        run: |
+          pip install --quiet pillow
+          python scripts/prepare_images.py
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
 

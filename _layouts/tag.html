@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign posts = site.tags[page.tag] | where_exp: "p", "p.hidden != true" %}
+{%- if page.sort == "oldest-first" %}{% assign posts = posts | reverse %}{% endif %}
+<main class="page page--tag">
+<div class="hero"><header class="hero__content"><div class="wrapper">
+<h1>{{ site.data.tags[page.tag] | default: page.tag }} <sup>({{ posts.size }})</sup></h1>
+{%- if content != "" %}
+<div class="page__desc">{{ content }}</div>
+{%- endif %}
+</div></header></div>
+<div class="feed">
+{%- for post in posts %}
+{%- assign summary = post.description | default: post.content | strip_html | normalize_whitespace | truncatewords: 45, "&hellip;" %}
+<article class="feed__item">
+<header class="wrapper">
+<div class="feed__meta"><time datetime="{{ post.date | date_to_xmlschema }}" class="feed__date">{{ post.date | date: "%-d %B %Y" }}</time></div>
+<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+</header>
+<div class="wrapper">
+{%- if summary != "" %}<p>{{ summary }}</p>{% endif %}
+<a href="{{ post.url | relative_url }}" class="readmore feed__readmore">Continue reading...</a>
+</div>
+</article>
+{%- endfor %}
+</div>
+</main>

@@ -1,0 +1,11 @@
+# Display names for tags. A post lists tags by the short name on the left;
+# pages show the name on the right. Each tag also needs a small page in tags/.
+art: art
+carbon-budget: carbon budget
+climate-modeling: climate modeling
+graduate-work: graduate work
+lab-work: lab work
+nox-cycle: NOx cycle
+plant-stomata: plant stomata
+research: research
+undergraduate-work: undergraduate work

@@ -1,0 +1,17 @@
+# The menu at the top of every page, in order.
+# To add a dropdown, give an item a "children" list (see the commented example).
+- title: about
+  url: /hi-im-amy/
+- title: research
+  url: /tags/research/
+- title: art
+  url: /tags/art/
+  # children:
+  #   - title: ceramics
+  #     url: /ceramics/
+  #   - title: leather
+  #     url: /leather/
+- title: musings
+  url: /sit-tight-content-coming/
+- title: cv
+  url: https://docs.google.com/document/d/1pjReNsE709BpbWq3dwk1dmgGHkUaE62P/edit?usp=sharing&ouid=107895350619314900838&rtpof=true&sd=true

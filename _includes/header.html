@@ -1,0 +1,22 @@
+<header class="top" id="js-header">
+<a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+<nav class="navbar js-navbar">
+<button class="navbar__toggle js-toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span class="navbar__toggle-box"><span class="navbar__toggle-inner">Menu</span></span></button>
+<ul class="navbar__menu">
+{%- for item in site.data.menu %}
+{%- assign href = item.url %}{% unless href contains "://" %}{% assign href = item.url | relative_url %}{% endunless %}
+{%- if item.children %}
+<li class="has-submenu"><a href="{{ href }}" aria-haspopup="true" target="_self">{{ item.title }}</a>
+<ul class="navbar__submenu level-2" aria-hidden="true">
+{%- for child in item.children %}
+{%- assign chref = child.url %}{% unless chref contains "://" %}{% assign chref = child.url | relative_url %}{% endunless %}
+<li><a href="{{ chref }}" target="_self">{{ child.title }}</a></li>
+{%- endfor %}
+</ul></li>
+{%- else %}
+<li><a href="{{ href }}" target="_self">{{ item.title }}</a></li>
+{%- endif %}
+{%- endfor %}
+</ul>
+</nav>
+</header>
