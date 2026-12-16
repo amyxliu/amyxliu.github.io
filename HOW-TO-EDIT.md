@@ -65,7 +65,7 @@ A few sentences about this work.
 - **cover** is the photo on the card. Leave the `cover:` line out to use the first gallery photo.
 - The card crops photos to a tall rectangle, centred. If the crop cuts off the important part,
   add `cover_position: top` (or `bottom`, `left`, `right`).
-- **description** is the line under the card title. Without it, the first words of the post are used.
+- **description** is the line under the card title. Leave it out and the card shows just the photo and title.
 - Newest posts come first on the art page. To move a post, change its `date:`.
 - Optional: to also list it in the **art** dropdown menu, add it to `_data/menu.yml` under `art`
   (copy the `ceramics` lines and change both words).

@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   The art landing page (tags/art.md): one photo card per post tagged "art".
   Card photo = the post's "cover:" if set, otherwise its first gallery photo.
-  Card words = the post's "description:" if set, otherwise the start of its text.
+  Card words = the post's "description:" if set; without it the card shows photo + title only.
 {%- endcomment -%}
 {%- assign posts = site.tags[page.tag] | where_exp: "p", "p.hidden != true" %}
 <main class="page page--art">
@@ -18,7 +18,7 @@ layout: default
 {%- for post in posts %}
 {%- assign first = post.gallery | first %}
 {%- assign cover = post.cover | default: first.src | default: first %}
-{%- assign line = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 18, "&hellip;" %}
+{%- assign line = post.description | strip_html | normalize_whitespace | truncatewords: 18, "&hellip;" %}
 {%- assign for_sale = false %}{% if post.available and post.sold != true %}{% assign for_sale = true %}{% endif %}
 {%- for photo in post.gallery %}{% if photo.available and photo.sold != true %}{% assign for_sale = true %}{% endif %}{% endfor %}
 <a class="art-card" href="{{ post.url | relative_url }}">
