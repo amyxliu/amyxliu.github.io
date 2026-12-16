@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- comment -%}
+  The art landing page (tags/art.md): one photo card per post tagged "art".
+  Card photo = the post's "cover:" if set, otherwise its first gallery photo.
+  Card words = the post's "description:" if set, otherwise the start of its text.
+{%- endcomment -%}
+{%- assign posts = site.tags[page.tag] | where_exp: "p", "p.hidden != true" %}
+<main class="page page--art">
+<div class="hero art-hero"><header class="hero__content"><div class="wrapper">
+<h1>{{ page.title }}</h1>
+{%- if content != "" %}
+<div class="page__desc">{{ content }}</div>
+{%- endif %}
+</div></header></div>
+<div class="art-grid">
+{%- for post in posts %}
+{%- assign first = post.gallery | first %}
+{%- assign cover = post.cover | default: first.src | default: first %}
+{%- assign line = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 18, "&hellip;" %}
+{%- assign for_sale = false %}{% if post.available and post.sold != true %}{% assign for_sale = true %}{% endif %}
+{%- for photo in post.gallery %}{% if photo.available and photo.sold != true %}{% assign for_sale = true %}{% endif %}{% endfor %}
+<a class="art-card" href="{{ post.url | relative_url }}">
+{%- if cover %}
+{%- assign size = site.data.image_sizes[cover] %}
+{%- assign name = cover | split: "/" | last %}
+{%- assign thumb = cover | replace_first: name, "" | append: "thumbs/" | append: name %}
+{%- unless size %}{% assign thumb = cover %}{% endunless %}
+<div class="art-card__image"><img loading="lazy" src="{{ thumb | relative_url }}" alt=""{% if size %} width="720" height="{{ size[1] | times: 720 | divided_by: size[0] }}"{% endif %}{% if post.cover_position %} style="object-position: {{ post.cover_position }}"{% endif %}></div>
+{%- endif %}
+<div class="art-card__text">
+<h2 class="art-card__title">{{ post.title }}</h2>
+{%- if line != "" %}<p class="art-card__line">{{ line }}</p>{% endif %}
+{%- if post.sold %}<span class="art-tag art-tag--sold">sold</span>
+{%- elsif for_sale %}<span class="art-tag">available</span>{% endif %}
+</div>
+</a>
+{%- endfor %}
+</div>
+</main>

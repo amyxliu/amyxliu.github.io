@@ -8,3 +8,87 @@
 .muted, .muted a { color: #95a5a6 !important; }
 .accent { color: #bee28e; }
 .lilac, .lilac a { color: #eccafa !important; }
+
+/* ---------- Art landing page (tags/art.md, _layouts/art.html) ---------- */
+/* Shorter dark header than other pages, so the photos show without scrolling. */
+.art-hero { height: 42vh; min-height: 16rem; }
+.art-hero .wrapper { max-width: calc(var(--entry-width) + 24rem); }
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: calc(1.1rem + 1vw);
+  max-width: calc(var(--entry-width) + 24rem);
+  margin: calc(1.7rem + 1.5vw) auto calc(2.55rem + 1.5vw);
+  padding: 0 var(--page-margin);
+}
+.art-card {
+  background: var(--section-bg);
+  border-radius: var(--border-radius);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform .24s ease-out, box-shadow .24s ease-out;
+}
+.art-card:hover, .art-card:focus-visible {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  color: var(--text-color);
+  transform: translateY(-3px);
+}
+.art-card__image { aspect-ratio: 4 / 5; background: var(--light); overflow: hidden; }
+.art-card__image img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease-out;
+  width: 100%;
+}
+.art-card:hover .art-card__image img { transform: scale(1.03); }
+.art-card__text { padding: 1rem 1.2rem 1.3rem; }
+.art-card__title { color: var(--headings-color); font-size: 1.35rem; margin: 0; }
+.art-card:hover .art-card__title { color: var(--link-color-hover); }
+.art-card__line { font-size: .8rem; line-height: 1.6; margin: .4rem 0 0; }
+.art-card .art-tag { margin-top: .7rem; }
+
+/* ---------- For sale: price, Buy button, "available"/"sold" labels ---------- */
+.art-tag {
+  border: 1px solid var(--color);
+  border-radius: calc(4 * var(--border-radius));
+  color: var(--color);
+  display: inline-block;
+  font-family: var(--menu-font);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  line-height: 1;
+  padding: .3rem .65rem;
+  text-transform: uppercase;
+}
+.art-tag--sold { border-color: var(--gray); color: var(--gray); }
+.art-buy { align-items: center; display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 1.2rem 0; }
+.art-price { color: var(--hero-heading-color); font-family: var(--menu-font); font-size: 1.1rem; font-weight: var(--font-weight-bold); }
+.art-buy .btn { color: #181818; margin: 0; width: auto; }
+.art-buy .btn:hover, .art-buy .btn:focus { color: #181818; }
+
+/* A gallery photo with a caption or price: show the words under the photo, always visible. */
+.gallery__item--piece { display: flex; flex-direction: column; }
+.gallery__item--piece a { flex: 1 1 auto; height: auto; }
+.gallery__item--piece figcaption.piece {
+  color: var(--text-color);
+  font-size: .78rem;
+  line-height: 1.5;
+  opacity: 1;
+  padding: .45rem .15rem 0;
+  position: static;
+  text-align: left;
+  transform: none;
+}
+.piece__title { display: block; }
+.piece .art-buy { gap: .3rem .7rem; margin: .35rem 0 .2rem; }
+.piece .art-price { font-size: .9rem; }
+.gallery__item .piece .btn { display: inline-block; font-size: .6rem; font-style: normal; height: auto; padding: .35rem .9rem; width: auto; }
+.piece .art-price, .piece .art-tag { font-style: normal; }
+/* The same words also appear in the pop-up viewer's caption. */
+.pswp__caption .piece__title { display: inline; margin-right: .8rem; }
+.pswp__caption .art-buy { display: inline-flex; margin: 0; }

@@ -17,8 +17,9 @@ Publii's HTML structure and class names. **Never sync from Publii again; it woul
 | `_posts/` | posts (research, ceramics, leather). Address = file name minus date. |
 | `hi-im-amy.md`, `sit-tight-content-coming.md` | standalone pages (about, musings) |
 | `index.html`, `404.html`, `tags/` | home, not-found page, tag pages (one small file per tag) |
-| `_layouts/` | page templates: `default` (frame), `post`, `page`, `tag` |
-| `_includes/` | pieces: `head`, `header` (menu), `gallery` (photo grid), `figure`, `photoswipe` (pop-up) |
+| `_layouts/` | page templates: `default` (frame), `post`, `page`, `tag`, `art` (art landing page: photo cards) |
+| `_includes/` | pieces: `head`, `header` (menu), `gallery` (photo grid), `figure`, `photoswipe` (pop-up), `available` (price / Buy / sold) |
+| `docs/screenshots/` | screenshots for pull requests; not part of the site |
 | `_data/menu.yml`, `_data/tags.yml` | top menu; tag display names |
 | `assets/css/style.css` | Publii theme styles (don't edit; minified) |
 | `assets/css/custom.css` | our own tweaks and text color classes (edit this) |
@@ -48,5 +49,7 @@ bundle exec jekyll serve             # then open http://localhost:4000
 - `theme: null` in `_config.yml` matters: without it GitHub Pages injects its default theme,
   whose `assets/css/style.scss` overwrites our `style.css`.
 - Old Publii addresses all still work. `/authors/amy-liu/` redirects home (jekyll-redirect-from).
+- `/tags/art/` uses the `art` layout (photo cards, cover = `cover:` or first gallery photo); all other tag pages use `tag`.
+- Selling is opt-in per post or per gallery photo (`available`, `price`, `buy_url`, `sold`); see HOW-TO-EDIT.md. Currency sign is `currency:` in `_config.yml`.
 - Previous/next links on posts follow date order and skip `hidden: true` posts.
 - The home page keeps Publii's `noindex` setting (search engines skip the empty home page).

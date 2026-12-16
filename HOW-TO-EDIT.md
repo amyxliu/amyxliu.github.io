@@ -17,6 +17,7 @@ You can watch it under the **Actions** tab (green check = live, red X = somethin
 | musings | `sit-tight-content-coming.md` |
 | ceramics | `_posts/2026-06-22-ceramics.md` |
 | leather | `_posts/2026-06-22-leather.md` |
+| art landing page (photo cards) | `tags/art.md` (fills itself in) |
 | research posts | the other files in `_posts/` |
 | top menu | `_data/menu.yml` |
 
@@ -36,6 +37,82 @@ tags: [art]
 
 Your writing here. Leave a blank line between paragraphs.
 ```
+
+## Add a new art post (new medium or body of work)
+
+The **art** page (`amyxliu.github.io/tags/art/`) shows one photo card for every post tagged `art`.
+A new art post appears there on its own; you don't edit the art page.
+
+1. Upload the photos first (see **Add photos** below), e.g. into a new folder `media/prints/`.
+2. Go to the `_posts` folder → **Add file** → **Create new file**, named like `2027-03-01-prints.md`.
+3. Paste this, change the words and photo names, then **Commit changes**:
+
+```
+---
+title: prints
+date: 2027-03-01
+tags: [art]
+description: One short line for the card on the art page.
+cover: /media/prints/best-photo.jpg
+gallery:
+  - /media/prints/photo1.jpg
+  - /media/prints/photo2.jpg
+---
+
+A few sentences about this work.
+```
+
+- **cover** is the photo on the card. Leave the `cover:` line out to use the first gallery photo.
+- The card crops photos to a tall rectangle, centred. If the crop cuts off the important part,
+  add `cover_position: top` (or `bottom`, `left`, `right`).
+- **description** is the line under the card title. Without it, the first words of the post are used.
+- Newest posts come first on the art page. To move a post, change its `date:`.
+- Optional: to also list it in the **art** dropdown menu, add it to `_data/menu.yml` under `art`
+  (copy the `ceramics` lines and change both words).
+
+## Sell something (optional, switched off for now)
+
+Nothing on the site is for sale until you add these settings. You need a link to pay on,
+such as a Ko-fi shop item (on Ko-fi: create the item, then copy its page address).
+Ceramics are gallery only: never add these to the ceramics post.
+
+**A whole post** (e.g. a print series or commissions): add these lines to the top section of the post:
+
+```
+available: true
+price: 40
+buy_url: https://ko-fi.com/s/your-item
+```
+
+The post then shows **$40** and a **BUY** button (above the photos), and its card on the art
+page gets an **available** label.
+
+**One photo in a gallery** (one journal, one charm): change that photo's line in `gallery:`
+from the short form to the long form. Keep the spaces exactly as shown:
+
+```
+gallery:
+  - /media/leather/IMG_0145.jpeg
+  - src: /media/leather/IMG_0639.jpeg
+    title: red journal
+    available: true
+    price: 45
+    buy_url: https://ko-fi.com/s/your-item
+```
+
+The title, price and button then show under that photo and in the pop-up viewer.
+A photo can also have just a `title:` (a caption), without selling anything.
+
+| Setting | What it does |
+|---|---|
+| `available: true` | shows the price and Buy button |
+| `price: 45` | a plain number gets a $ in front; words like `from $30` show as typed |
+| `buy_url: …` | where the button goes (opens in a new tab). Without it, an **available** label shows instead of a button |
+| `buy_label: request a commission` | changes the words on the button (default: buy) |
+| `sold: true` | shows a gray **sold** label instead of the price and button |
+| `title: …` | (one photo only) words under the photo |
+
+To take something off sale, delete its `available: true` line, or change it to `sold: true`.
 
 ## Add photos
 
@@ -82,7 +159,8 @@ Colors available: `accent` (green), `muted` (gray), `lilac` (purple).
 | `show_date: false` | hides the date on the post |
 | `updated: 2027-02-01` | shows "This article was updated on …" |
 | `hidden: true` | post works by its address but isn't listed anywhere |
-| `description: …` | the short summary shown on tag pages and in link previews |
+| `description: …` | the short summary shown on tag pages, art cards and in link previews |
+| `cover: /media/…` | (art posts) the photo on the art page card and in link previews |
 
 ## New tag
 

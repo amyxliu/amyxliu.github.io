@@ -1,0 +1,24 @@
+{%- comment -%}
+  Price + Buy button, or a "sold" label, for something that is for sale.
+  Used on art posts (whole post) and on single gallery photos (one piece).
+    {% include available.html item=page %}
+  Settings it reads (all optional, nothing shows unless one is set):
+    available: true      show the price and Buy button
+    price: 40            a number gets the currency sign ($40); text like "from $30" shows as typed
+    buy_url: https://ko-fi.com/...   where the Buy button goes
+    buy_label: buy       words on the button (default "buy")
+    sold: true           show a "sold" label instead (wins over available)
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- if item.sold -%}
+<div class="art-buy"><span class="art-tag art-tag--sold">sold</span></div>
+{%- elsif item.available -%}
+{%- assign price = item.price | append: "" | strip -%}
+{%- assign first = price | slice: 0 -%}
+{%- if price != "" and "0123456789" contains first %}{% assign price = site.currency | default: "$" | append: price %}{% endif -%}
+<div class="art-buy">
+{%- if price != "" %}<span class="art-price">{{ price }}</span>{% endif -%}
+{%- if item.buy_url %}<a class="btn art-buy__btn" href="{{ item.buy_url }}" target="_blank" rel="noopener">{{ item.buy_label | default: "buy" }}</a>
+{%- else %}<span class="art-tag">available</span>{% endif -%}
+</div>
+{%- endif -%}

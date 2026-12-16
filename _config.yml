@@ -7,6 +7,9 @@ baseurl: ""
 lang: en-gb
 timezone: America/Los_Angeles
 
+# Money sign put in front of a plain-number "price:" on art for sale.
+currency: "$"
+
 # Web addresses: a post's address is just its file name without the date,
 # e.g. _posts/2026-06-22-ceramics.md -> amyxliu.github.io/ceramics/
 permalink: /:title/
@@ -41,3 +44,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+  - docs/
