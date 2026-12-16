@@ -1,16 +1,16 @@
 # The menu at the top of every page, in order.
-# To add a dropdown, give an item a "children" list (see the commented example).
+# To add a dropdown, give an item a "children" list (see "art" below).
 - title: about
   url: /hi-im-amy/
 - title: research
   url: /tags/research/
 - title: art
   url: /tags/art/
-  # children:
-  #   - title: ceramics
-  #     url: /ceramics/
-  #   - title: leather
-  #     url: /leather/
+  children:
+    - title: ceramics
+      url: /ceramics/
+    - title: leather
+      url: /leather/
 - title: musings
   url: /sit-tight-content-coming/
 - title: cv
