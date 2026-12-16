@@ -1,0 +1,20 @@
+{%- comment -%}
+  Photo grid with a pop-up viewer. In a post's front matter, list photos:
+    gallery:
+      - /media/ceramics/DSCF1461.jpg
+  Optional: gallery_columns: 3 (default 3)
+{%- endcomment -%}
+{%- if page.gallery %}
+<div class="gallery-wrapper gallery-wrapper--full">
+<div class="gallery" data-is-empty="false" data-columns="{{ page.gallery_columns | default: 3 }}">
+{%- for src in page.gallery %}
+{%- assign size = site.data.image_sizes[src] %}
+{%- assign parts = src | split: "/" %}
+{%- assign name = parts | last %}
+{%- assign thumb = src | replace_first: name, "" | append: "thumbs/" | append: name %}
+{%- assign tw = 720 %}{% assign th = size[1] | times: 720 | divided_by: size[0] %}
+<figure class="gallery__item"><a href="{{ src | relative_url }}" data-size="{{ size[0] }}x{{ size[1] }}"><img loading="lazy" src="{{ thumb | relative_url }}" alt="" width="{{ tw }}" height="{{ th }}"></a></figure>
+{%- endfor %}
+</div>
+</div>
+{%- endif %}

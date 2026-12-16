@@ -1,0 +1,7 @@
+{%- comment -%}
+  One picture inside a post's text:
+    {% include figure.html src="/media/folder/photo.jpg" caption="Words under the picture" %}
+  Optional: align="left" floats it to the left of the text.
+{%- endcomment -%}
+{%- assign size = site.data.image_sizes[include.src] -%}
+<figure class="post__image{% if include.align %} post__image--{{ include.align }}{% endif %}"><img loading="lazy" src="{{ include.src | relative_url }}" alt="{{ include.alt | default: '' | escape }}"{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %}>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

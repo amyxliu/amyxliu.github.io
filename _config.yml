@@ -1,0 +1,43 @@
+# Site settings. After changing this file, the site rebuilds on its own.
+title: amyxliu
+author: Amy Liu
+description: ""
+url: "https://amyxliu.github.io"
+baseurl: ""
+lang: en-gb
+timezone: America/Los_Angeles
+
+# Web addresses: a post's address is just its file name without the date,
+# e.g. _posts/2026-06-22-ceramics.md -> amyxliu.github.io/ceramics/
+permalink: /:title/
+
+# Use only this site's own design, not a GitHub default theme.
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, show_date: true }
+  - scope: { path: "" }
+    values: { layout: default }
+
+# Files that stay out of the published site.
+exclude:
+  - README.md
+  - HOW-TO-EDIT.md
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

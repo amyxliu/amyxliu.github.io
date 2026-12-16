@@ -1,0 +1,7 @@
+# Made automatically when the site is built
+_site/
+.jekyll-cache/
+_data/image_sizes.json
+media/**/thumbs/
+vendor/
+.bundle/

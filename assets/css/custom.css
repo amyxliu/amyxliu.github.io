@@ -1,0 +1,10 @@
+/* Your own style tweaks go here. They load after the theme styles, so they win. */
+
+/* Never stretch photos in the pop-up viewer. */
+.pswp__img { object-fit: contain; }
+
+/* Text colors used in posts. In a post, add {: .muted} on the line under a
+   paragraph or list to color it, or wrap words in <span class="accent">...</span>. */
+.muted, .muted a { color: #95a5a6 !important; }
+.accent { color: #bee28e; }
+.lilac, .lilac a { color: #eccafa !important; }
