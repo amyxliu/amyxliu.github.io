@@ -5,3 +5,4 @@ _data/image_sizes.json
 media/**/thumbs/
 vendor/
 .bundle/
+Gemfile.lock
