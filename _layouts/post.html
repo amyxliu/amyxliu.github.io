@@ -15,6 +15,9 @@ layout: default
 {% include gallery.html %}
 </div>
 <footer class="wrapper post__footer">
+{%- if page.substack_url %}
+<p><a href="{{ page.substack_url | escape }}">Read, comment or subscribe on Substack</a></p>
+{%- endif %}
 {%- if page.updated %}
 <p class="post__last-updated">This article was updated on {{ page.updated | date: "%-d %B %Y" }}</p>
 {%- endif %}

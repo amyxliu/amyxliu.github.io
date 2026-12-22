@@ -14,7 +14,7 @@ You can watch it under the **Actions** tab (green check = live, red X = somethin
 | Page | File |
 |---|---|
 | about | `hi-im-amy.md` |
-| musings | `sit-tight-content-coming.md` |
+| musings | write on Substack (see **Musings** below) |
 | ceramics | `_posts/2026-06-22-ceramics.md` |
 | leather | `_posts/2026-06-22-leather.md` |
 | art landing page (photo cards) | `tags/art.md` (fills itself in) |
@@ -37,6 +37,22 @@ tags: [art]
 
 Your writing here. Leave a blank line between paragraphs.
 ```
+
+## Musings (from Substack)
+
+Write and edit musings on Substack, not here. Once a day the site copies them over.
+
+- **Set up (once):** in `_config.yml`, put your address on the `substack:` line,
+  e.g. `substack: yourname.substack.com`.
+- **Don't want to wait a day?** **Actions** tab → **Import from Substack** → **Run workflow**.
+- **Edited a post?** Recent posts update on the next import. Substack's feed only lists recent
+  posts, so for an old one, edit its file in `_posts` too.
+- **Don't edit a recent imported file here:** the next import overwrites it.
+- **Deleted a post on Substack?** Also delete its file (`…-musings-…html`) from `_posts`.
+- **Paid posts:** only the free preview is copied.
+- **Pictures** load from Substack, so they'd disappear if you ever deleted your Substack.
+- **Import stopped?** GitHub pauses daily jobs after about 60 days with no changes to this repo.
+  Open **Actions** → **Import from Substack** → **Enable workflow**.
 
 ## Add a new art post (new medium or body of work)
 

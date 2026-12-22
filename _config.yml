@@ -7,6 +7,10 @@ baseurl: ""
 lang: en-gb
 timezone: America/Los_Angeles
 
+# Your Substack address, e.g. substack: yourname.substack.com
+# Posts there are copied into musings once a day. Empty = switched off.
+substack: ""
+
 # Money sign put in front of a plain-number "price:" on art for sale.
 currency: "$"
 
