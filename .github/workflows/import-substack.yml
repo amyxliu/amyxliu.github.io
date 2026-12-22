@@ -1,0 +1,48 @@
+name: Import from Substack
+
+# Copies new and edited Substack posts into _posts/, then republishes the site.
+# Runs once a day. To run it right away: Actions tab > Import from Substack > Run workflow.
+on:
+  schedule:
+    - cron: "17 13 * * *" # 13:17 UTC, early morning in California
+  workflow_dispatch:
+
+permissions:
+  contents: write # save the imported posts
+  actions: write # start the "Deploy to GitHub Pages" workflow
+
+concurrency:
+  group: import-substack
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import posts
+        run: python scripts/import_substack.py
+
+      - name: Save and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add _posts
+          if git diff --cached --quiet; then
+            echo "No new posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import posts from Substack"
+          git pull --rebase origin main
+          git push origin main
+          gh workflow run pages.yml --ref main

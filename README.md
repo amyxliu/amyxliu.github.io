@@ -14,8 +14,8 @@ Publii's HTML structure and class names. **Never sync from Publii again; it woul
 
 | Path | What it is |
 |---|---|
-| `_posts/` | posts (research, ceramics, leather). Address = file name minus date. |
-| `hi-im-amy.md`, `sit-tight-content-coming.md` | standalone pages (about, musings) |
+| `_posts/` | posts (research, ceramics, leather, and musings imported from Substack). Address = file name minus date. |
+| `hi-im-amy.md` | standalone page (about) |
 | `index.html`, `404.html`, `tags/` | home, not-found page, tag pages (one small file per tag) |
 | `_layouts/` | page templates: `default` (frame), `post`, `page`, `tag`, `art` (art landing page: photo cards) |
 | `_includes/` | pieces: `head`, `header` (menu), `gallery` (photo grid), `figure`, `photoswipe` (pop-up), `available` (price / Buy / sold) |
@@ -25,6 +25,8 @@ Publii's HTML structure and class names. **Never sync from Publii again; it woul
 | `assets/css/custom.css` | our own tweaks and text color classes (edit this) |
 | `media/<topic>/` | photos |
 | `scripts/prepare_images.py` | runs before each build (see below) |
+| `scripts/import_substack.py` | copies Substack posts into `_posts/` (see below) |
+| `.github/workflows/import-substack.yml` | runs that import once a day |
 | `.github/workflows/pages.yml` | build + deploy on every push to `main` |
 
 ## Photos
@@ -35,6 +37,16 @@ thumbnail to `media/<topic>/thumbs/`, and records sizes in `_data/image_sizes.js
 pop-up needs real width/height; wrong sizes are what stretched photos under Publii).
 Thumbnails and `image_sizes.json` are generated, not committed (see `.gitignore`).
 `assets/css/custom.css` also sets `.pswp__img { object-fit: contain; }` as a safety net.
+
+## Musings (Substack import)
+
+One direction only: Substack to this site. `scripts/import_substack.py` reads `<address>/feed`
+(address = `substack:` in `_config.yml`; empty = off), cleans the HTML and writes
+`_posts/DATE-musings-<slug>.html`. Posts are matched by `substack_id`, so an edited post updates in
+place and keeps its address. Nothing is ever deleted. The workflow commits to `main` and then starts
+`pages.yml` itself, because commits made by a workflow don't trigger other workflows.
+Pictures are not copied; they load from Substack's servers.
+The musings page is `tags/musings.md`; the old `/sit-tight-content-coming/` address redirects there.
 
 ## Preview on a computer (optional)
 
