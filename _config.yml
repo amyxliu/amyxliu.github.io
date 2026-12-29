@@ -35,6 +35,8 @@ defaults:
     values: { layout: post, show_date: true }
   - scope: { path: "" }
     values: { layout: default }
+  - scope: { path: "game" }        # locked page: keep it out of the sitemap
+    values: { sitemap: false }
 
 # Files that stay out of the published site.
 exclude:
