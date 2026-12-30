@@ -1,0 +1,10 @@
+{%- comment -%}
+  Visitor stats with GoatCounter (goatcounter.com): counts page views, plus the
+  clicks listed in assets/js/stats.js. Off until "goatcounter:" in _config.yml has
+  a code, and only on the real site (not when previewing on a computer).
+  No cookies, no personal data.
+{%- endcomment -%}
+{%- if site.goatcounter and site.goatcounter != "" and jekyll.environment == "production" %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="{{ '/assets/js/stats.js' | relative_url }}"></script>
+{%- endif %}

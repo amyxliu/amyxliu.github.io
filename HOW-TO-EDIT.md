@@ -192,6 +192,31 @@ What a new game needs:
 - Everything must fit in that one page. The script packs in local scripts, styles, and the pictures and fonts they name. Files the game loads later by itself (`fetch`, `import`, `new Image`) are not packed, so build such a game into a single `index.html` first.
 - Its own names for saves, such as `myrpg-save-1`. All games here share one browser storage. Never use `localStorage.clear()`, and don't use names starting with `underbough` (the first game's saves) or `locked-`.
 
+## See how many people visit (visitor stats)
+
+The site can count page views and clicks with **GoatCounter**, a free counter for personal sites.
+It uses no cookies and collects no personal information, so no cookie banner is needed.
+It is switched off until you do this once:
+
+1. Go to **goatcounter.com** → **Sign up**. Choose a **code**, for example `amyxliu`
+   (your stats page becomes `amyxliu.goatcounter.com`), and add your email and a password.
+2. On github.com, open `_config.yml`, click the **pencil icon**, and put your code between the quotes:
+   `goatcounter: "amyxliu"`. Click **Commit changes…** → **Commit changes**.
+3. After the site rebuilds (1–2 minutes), visit any page. Within a minute it shows up on your
+   stats page. Your stats page stays private unless you choose to make it public in its settings.
+
+What you'll see on the stats page:
+
+| Line in the list | What was counted |
+|---|---|
+| `/ceramics/`, `/tags/art/`, … | a visit to that page |
+| `photo: /media/…` | someone opened that photo in the pop-up viewer |
+| `link: www.instagram.com/…` | someone clicked a link to another website (Instagram, CV, …) |
+| `buy: /leather/ red journal` | someone clicked a Buy button (page, and the piece if it has a title) |
+
+Notes: your own visits count too. The private game page is not counted.
+To switch stats off, empty the quotes again: `goatcounter: ""`.
+
 ## If something breaks
 
 - Open **Actions**, click the red X run to see the error, or paste it into a Claude session.
