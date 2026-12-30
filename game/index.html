@@ -1,3 +1,8 @@
+---
+# Only here so the visitor stats setting (goatcounter: in _config.yml) can reach this page.
+layout: null
+sitemap: false
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,6 +37,10 @@ button:disabled{opacity:.6}
   <button id="forget" class="plain" type="button" hidden>Forget remembered passwords</button>
   <p id="note" role="status"></p>
 </form>
+{%- if site.goatcounter and site.goatcounter != "" and jekyll.environment == "production" %}
+<script>window.STATS = "https://{{ site.goatcounter }}.goatcounter.com/count";</script>
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif %}
 <script>
 // The password decides which game opens. games.json lists the locked games, and each one is NAME.bin.
 // Both are made by scripts/lock_game.py
@@ -44,9 +53,20 @@ button:disabled{opacity:.6}
   const list = get('games.json').then(r => r.json()); list.catch(() => {});
   const unlock = async (raw, iv, data) => new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), data));
   const title = (g, raw) => unlock(raw, bytes(g.iv), bytes(g.title)).catch(() => null); // null: this key is for another game
-  const show = async (g, raw) => {
+  // Visitor stats (only when window.STATS is set, see above): wrong passwords, games opened, minutes played
+  const stat = path => window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title: path, event: true });
+  function play(name, how) { // runs inside the opened game
+    let tries = 0, minutes = 0;
+    const send = path => { const gc = window.goatcounter; if (gc && gc.count) gc.count({ path, title: path, event: true }); else if (++tries < 20) setTimeout(() => send(path), 1000); };
+    send('game: ' + name + ' opened (' + how + ')');
+    setInterval(() => { if (document.visibilityState === 'visible' && ++minutes % 5 === 0) send('game: ' + name + ' 5 min played'); }, 60000);
+  }
+  const tracker = (name, how) => !window.STATS ? '' : '<script>window.goatcounter = { no_onload: true };<\/script>'
+    + '<script data-goatcounter="' + window.STATS + '" async src="https://gc.zgo.at/count.js"><\/script>'
+    + '<script>(' + play + ')(' + JSON.stringify(name) + ', ' + JSON.stringify(how) + ');<\/script>';
+  const show = async (g, raw, how) => {
     const b = new Uint8Array(await (await get(g.name + '.bin')).arrayBuffer()), page = await unlock(raw, b.slice(0, 12), b.slice(12));
-    document.open(); document.write(page); document.close();
+    document.open(); document.write(page + tracker(g.name, how)); document.close();
   };
   const busy = (on, words) => { for (const b of document.querySelectorAll('button')) b.disabled = on; $('note').textContent = words; };
   const failed = () => busy(false, 'The game could not be loaded. Check your connection and try again.');
@@ -58,8 +78,9 @@ button:disabled{opacity:.6}
         const raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(g.salt), iterations: g.rounds }, pw, 256);
         if (await title(g, raw) === null) continue;
         if ($('keep').checked) write({ ...read(), [g.name]: text(raw) });
-        return await show(g, raw);
+        return await show(g, raw, 'password');
       }
+      stat('game: wrong password');
       busy(false, 'That password did not work.'); $('pw').select();
     } catch (err) { failed(); }
   };
@@ -72,7 +93,7 @@ button:disabled{opacity:.6}
       const raw = saved[g.name] && bytes(saved[g.name]), name = raw && await title(g, raw);
       if (!name) continue;
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Open ' + name;
-      b.onclick = () => { busy(true, 'Opening...'); show(g, raw).catch(failed); };
+      b.onclick = () => { busy(true, 'Opening...'); show(g, raw, 'remembered').catch(failed); };
       $('known').append(b); $('forget').hidden = false;
     }
   })().catch(failed);

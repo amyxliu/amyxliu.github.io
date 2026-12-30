@@ -213,8 +213,18 @@ What you'll see on the stats page:
 | `photo: /media/…` | someone opened that photo in the pop-up viewer |
 | `link: www.instagram.com/…` | someone clicked a link to another website (Instagram, CV, …) |
 | `buy: /leather/ red journal` | someone clicked a Buy button (page, and the piece if it has a title) |
+| `/game/` | someone opened the locked game page |
+| `game: wrong password` | someone typed a password that didn't work |
+| `game: one opened (password)` | someone typed the right password and game "one" opened |
+| `game: one opened (remembered)` | someone opened game "one" with a remembered password |
+| `game: one 5 min played` | 5 minutes of play in game "one" (counted while the game is on screen) |
 
-Notes: your own visits count too. The private game page is not counted.
+**Hours played:** add up the `5 min played` count for a game and divide by 12.
+For example, 36 means about 3 hours. Play shorter than 5 minutes isn't counted, and neither is
+time when the game is in a hidden tab. Games are listed by their slot name (`one`, `two`, …), never by
+title, and passwords are never sent.
+
+Notes: your own visits count too.
 To switch stats off, empty the quotes again: `goatcounter: ""`.
 
 ## If something breaks

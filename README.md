@@ -51,6 +51,6 @@ bundle exec jekyll serve             # then open http://localhost:4000
 - Old Publii addresses all still work. `/authors/amy-liu/` redirects home (jekyll-redirect-from).
 - `/tags/art/` uses the `art` layout (photo cards, cover = `cover:` or first gallery photo); all other tag pages use `tag`.
 - Selling is opt-in per post or per gallery photo (`available`, `price`, `buy_url`, `sold`); see HOW-TO-EDIT.md. Currency sign is `currency:` in `_config.yml`.
-- Visitor stats: GoatCounter, off until `goatcounter:` in `_config.yml` has a code. Script loads only in production builds (GitHub sets `JEKYLL_ENV=production`), so local previews don't count. Click events (`buy:`, `photo:`, `link:`) are in `assets/js/stats.js`. The standalone `game/` page is not tracked.
+- Visitor stats: GoatCounter, off until `goatcounter:` in `_config.yml` has a code. Script loads only in production builds (GitHub sets `JEKYLL_ENV=production`), so local previews don't count. Click events (`buy:`, `photo:`, `link:`) are in `assets/js/stats.js`. `game/index.html` has front matter (`layout: null`) only so Liquid can pass it the code. It counts wrong passwords, games opened (password or remembered) and a `5 min played` event per 5 visible minutes, by injecting a small tracker into the decrypted game (`tracker()` there). It never sends passwords or game titles.
 - Previous/next links on posts follow date order and skip `hidden: true` posts.
 - The home page keeps Publii's `noindex` setting (search engines skip the empty home page).
