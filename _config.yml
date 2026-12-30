@@ -7,6 +7,10 @@ baseurl: ""
 lang: en-gb
 timezone: America/Los_Angeles
 
+# Visitor stats (page views and clicks) with GoatCounter, see HOW-TO-EDIT.md.
+# Put your GoatCounter code between the quotes, e.g. "amyxliu". Empty = stats off.
+goatcounter: ""
+
 # Money sign put in front of a plain-number "price:" on art for sale.
 currency: "$"
 
