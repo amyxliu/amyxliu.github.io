@@ -171,7 +171,8 @@ Colors available: `accent` (green), `muted` (gray), `lilac` (purple).
 
 `game/index.html` (`amyxliu.github.io/game/`) is an encrypted page that opens with a password.
 Don't edit it by hand: it is made by a script in a separate private repo, which replaces the whole file.
-It isn't in the menu. To take it down, delete the file. The password is not stored in this repo.
+It isn't in the menu. The hidden way in: press the © sign at the bottom of any page three times, and a small fox walks in. Press the fox.
+(The fox is `assets/js/visitor.js`, the last block of `assets/css/custom.css` and `assets/dynamic/visitor.png`.) To take it down, delete the file. The password is not stored in this repo.
 
 ## If something breaks
 
