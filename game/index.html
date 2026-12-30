@@ -74,6 +74,7 @@ button:disabled{opacity:.6}
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Open ' + name;
       b.onclick = () => { busy(true, 'Opening...'); show(g, raw).catch(failed); };
       $('known').append(b); $('forget').hidden = false;
+      if (location.hash.startsWith('#' + g.name + '/')) return b.click(); // a link to a page inside this game
     }
   })().catch(failed);
 })();

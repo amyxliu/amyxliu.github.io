@@ -171,9 +171,11 @@ Colors available: `accent` (green), `muted` (gray), `lilac` (purple).
 
 `amyxliu.github.io/game/` is one password page for several games. The password decides which game opens.
 It isn't in the menu. The hidden way in: press the © sign at the bottom of any page three times, and one of five small creatures, picked at random, walks or flies in. Press it.
+A second hidden way in leads to the wiki of the first game: press the big heading on the home page three times, or type `wiki` on any page, and an owl brings a book. Press the owl. It asks for the same password, or opens by itself when the password is remembered. The wiki is locked inside `one.bin`, so there is nothing of it to read in this repo.
 (They are `assets/js/visitor.js`, the last block of `assets/css/custom.css` and `assets/dynamic/visitor.png`.)
 
 - `game/index.html`: the password page. Keep it neutral, without the name of any game.
+- A link such as `/game/#one/wiki` opens a page inside the game `one`. What comes after the second `/` is up to the game.
 - `game/one.bin`, `game/two.bin`...: one locked game each. `game/games.json` is the list. Don't edit these by hand.
 - `scripts/lock_game.py`: locks a game and adds or updates it. The other games are not touched.
 
