@@ -167,6 +167,12 @@ Colors available: `accent` (green), `muted` (gray), `lilac` (purple).
 1. Add a line to `_data/tags.yml`, e.g. `shop: shop`.
 2. Copy any file in `tags/` (e.g. `tags/art.md`), name it `tags/shop.md`, and change `art` to `shop` inside.
 
+## The locked page
+
+`game/index.html` (`amyxliu.github.io/game/`) is an encrypted page that opens with a password.
+Don't edit it by hand: it is made by a script in a separate private repo, which replaces the whole file.
+It isn't in the menu. To take it down, delete the file. The password is not stored in this repo.
+
 ## If something breaks
 
 - Open **Actions**, click the red X run to see the error, or paste it into a Claude session.
