@@ -169,10 +169,28 @@ Colors available: `accent` (green), `muted` (gray), `lilac` (purple).
 
 ## The locked page
 
-`game/index.html` (`amyxliu.github.io/game/`) is an encrypted page that opens with a password.
-Don't edit it by hand: it is made by a script in a separate private repo, which replaces the whole file.
-It isn't in the menu. The hidden way in: press the © sign at the bottom of any page three times, and a small fox walks in. Press the fox.
-(The fox is `assets/js/visitor.js`, the last block of `assets/css/custom.css` and `assets/dynamic/visitor.png`.) To take it down, delete the file. The password is not stored in this repo.
+`amyxliu.github.io/game/` is one password page for several games. The password decides which game opens.
+It isn't in the menu. The hidden way in: press the © sign at the bottom of any page three times, and one of five small creatures, picked at random, walks or flies in. Press it.
+(They are `assets/js/visitor.js`, the last block of `assets/css/custom.css` and `assets/dynamic/visitor.png`.)
+
+- `game/index.html`: the password page. Keep it neutral, without the name of any game.
+- `game/one.bin`, `game/two.bin`...: one locked game each. `game/games.json` is the list. Don't edit these by hand.
+- `scripts/lock_game.py`: locks a game and adds or updates it. The other games are not touched.
+
+To add or update a game (`one` is taken, so the next game is `two`):
+
+    pip install cryptography
+    python scripts/lock_game.py two path/to/the/game/folder
+
+It asks for the password: at least 10 characters, and different for every game. Then commit the changed files in `game/`.
+Never write a password in this repo, and never copy a game's plain files here: this repo is public.
+To take a game down, delete its `.bin` file and its entry in `games.json`.
+
+What a new game needs:
+
+- An `index.html` with a `<title>`. The title is the name on its button when the password is remembered.
+- Everything must fit in that one page. The script packs in local scripts, styles, and the pictures and fonts they name. Files the game loads later by itself (`fetch`, `import`, `new Image`) are not packed, so build such a game into a single `index.html` first.
+- Its own names for saves, such as `myrpg-save-1`. All games here share one browser storage. Never use `localStorage.clear()`, and don't use names starting with `underbough` (the first game's saves) or `locked-`.
 
 ## If something breaks
 
